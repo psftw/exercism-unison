@@ -5,7 +5,7 @@ etl.test.ex1 = verify do
     actual = transform lettersByScore
     label "expected" (expected |> Map.toList)
     label "actual" (actual |> Map.toList)
-    ensureEqual expected actual
+    ensure (expected == actual)
 
 etl.test.ex2 = verify do
   labeled "single score with multiple letters" do
@@ -19,7 +19,7 @@ etl.test.ex2 = verify do
     actual = transform lettersByScore
     label "expected" (expected |> Map.toList)
     label "actual" (actual |> Map.toList)
-    ensureEqual expected actual
+    ensure (expected == actual)
 
 etl.test.ex3 = verify do
   labeled "multiple scores with multiple letters" do
@@ -34,7 +34,7 @@ etl.test.ex3 = verify do
     actual = transform lettersByScore
     label "expected" (expected |> Map.toList)
     label "actual" (actual |> Map.toList)
-    ensureEqual expected actual
+    ensure (expected == actual)
 
 etl.test.ex4 = verify do
   use Map ==
